@@ -1,50 +1,70 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: unratified template → 1.0.0 (initial adoption)
+- Modified principles: none; established four initial principles
+- Added sections: Additional Constraints; Development Workflow
+- Removed sections: none
+- Templates requiring updates:
+  - ✅ .specify/templates/plan-template.md — Constitution Check already supports project-specific gates.
+  - ✅ .specify/templates/spec-template.md — requirements and testing sections support these principles.
+  - ✅ .specify/templates/tasks-template.md — core behavior tests are now required.
+  - ✅ .specify/templates/commands/*.md — no command templates exist.
+  - ✅ Runtime guidance — no README.md or docs/quickstart.md exists to update.
+- Follow-up TODOs: none.
+-->
+# Reading List Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Simplicity
+Implement the smallest clear solution that meets the agreed requirements. Avoid
+unneeded dependencies, abstractions, and features; add complexity only when a
+specific requirement justifies it. This keeps the app approachable and easy to
+learn from.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Validate User Input
+The application MUST validate user input on the server before storing or acting
+on it. Invalid input MUST produce a clear, recoverable response and MUST NOT
+silently create or alter data. Server-side validation is authoritative even
+when the interface also provides hints.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Test Core Behaviors
+Every core user-visible behavior and input-validation rule MUST have automated
+test coverage. Tests MUST exercise behavior through the narrowest suitable
+application boundary, and relevant tests MUST run during implementation.
+A change is not complete while its relevant tests fail.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Easy Local Setup
+The application MUST be runnable locally with a short, documented setup and
+test workflow. Core use MUST NOT depend on a hosted service or external account.
+Local data MUST persist across application restarts.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+## Additional Constraints
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Version one MUST use Flask, server-rendered HTML templates, plain CSS, and
+SQLite. It MUST NOT add a frontend framework or remote database unless the
+constitution is amended.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Workflow
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Feature work MUST use the Spec Kit artifacts: specification, implementation
+plan, and ordered tasks before implementation. Plans MUST include a
+Constitution Check. Tasks MUST include tests for core behaviors, and
+implementation MUST run relevant tests before completion. Local setup and test
+instructions MUST be documented and verified.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+The constitution governs project decisions and takes precedence over conflicting
+implementation details. Amendments require project-owner approval and MUST
+update this document, its version, amendment date, and Sync Impact Report.
+Versioning follows semantic versioning: MAJOR for incompatible principle or
+governance changes, MINOR for new principles or materially expanded obligations,
+and PATCH for clarifications that do not change obligations.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Each feature plan and implementation review MUST check compliance with these
+principles. Any exception MUST be documented in the plan with its reason and
+approved by the project owner. Simpler alternatives MUST be preferred when they
+meet the requirement.
+
+**Version**: 1.0.0 | **Ratified**: 2026-12-28 | **Last Amended**: 2026-12-28
