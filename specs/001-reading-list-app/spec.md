@@ -8,6 +8,13 @@
 
 **Input**: User description: "Create a local, single-user reading list. Add an item with a required title and optional URL; display saved items newest first; mark items as read and clearly show read status; preserve items and read status after application restarts; show helpful validation messages without losing entered values; show a helpful empty state. Accounts, syncing, deletion, editing, tags, search, and deployment are outside version-one scope."
 
+## Clarifications
+
+### Session 2026-12-28
+
+- Q: How should surrounding whitespace in titles be handled? → A: Trim leading/trailing whitespace when saving; reject blank after trimming.
+- Q: Should duplicate reading items be allowed? → A: Allow duplicate titles and URLs as separate items.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Add and View Reading Items (Priority: P1)
@@ -38,6 +45,10 @@ helpful message appears without clearing the entered values.
 6. **Given** I enter a malformed URL or a URL that does not use HTTP or HTTPS,
    **When** I submit the item, **Then** I see a helpful URL validation message,
    the entered values remain available to correct, and no item is added.
+7. **Given** I enter a title with surrounding whitespace, **When** I save the
+   item, **Then** the saved and displayed title has that whitespace removed.
+8. **Given** an item with the same title and URL already exists, **When** I
+   save it again, **Then** the app stores and displays it as a separate item.
 
 ### User Story 2 - Track Read Status (Priority: P2)
 
@@ -64,7 +75,8 @@ the application.
 
 ### Edge Cases
 
-- A title containing only spaces is treated as blank and is not saved.
+- A title containing only whitespace is treated as blank and is not saved;
+  surrounding whitespace is removed from a non-blank title before saving.
 - A URL omitted or left blank is treated as optional and does not prevent
   saving a valid title.
 - A non-empty URL that does not meet the accepted URL rules is rejected with a
@@ -80,8 +92,8 @@ the application.
 
 - **FR-001**: The app MUST let the local user submit a reading item with a
   required title and an optional URL.
-- **FR-002**: The app MUST reject a title that is empty or contains only
-  whitespace.
+- **FR-002**: The app MUST trim leading and trailing whitespace from a title
+  before saving it and MUST reject the title if it is empty after trimming.
 - **FR-003**: When submission fails validation, the app MUST show a helpful
   message that identifies the problem and MUST retain the values the user
   entered so they can be corrected.
@@ -100,6 +112,8 @@ the application.
 - **FR-010**: The app MUST support one local user without accounts or syncing.
 - **FR-011**: Version one MUST NOT include accounts, syncing, deletion,
   editing, tags, search, or deployment functionality.
+- **FR-012**: The app MUST allow items with duplicate titles and URLs and treat
+  each successful submission as a separate item.
 
 ### Key Entities *(include if data is involved)*
 
@@ -125,8 +139,8 @@ the application.
 
 - The app is used locally by one person; multi-user access and synchronization
   are not required.
-- A title containing only whitespace is blank. A missing or blank URL is
-  equivalent to no URL.
+- A title is trimmed of surrounding whitespace and rejected if blank after
+  trimming. A missing or blank URL is equivalent to no URL.
 - A provided URL must be an absolute HTTP or HTTPS URL.
 - Read status can only change from unread to read.
 - "Newest first" means items are ordered by when they were added.
