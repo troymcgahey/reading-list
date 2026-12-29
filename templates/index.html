@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reading List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <p class="eyebrow">Your personal library</p>
+        <h1>Reading List</h1>
+        <p>Keep track of what you want to read next.</p>
+      </header>
+
+      <section class="panel" aria-labelledby="add-heading">
+        <h2 id="add-heading">Add an item</h2>
+        <form action="{{ url_for('add_item') }}" method="post">
+          <div class="field">
+            <label for="title">Title <span aria-hidden="true">(required)</span></label>
+            <input
+              id="title"
+              name="title"
+              type="text"
+              value="{{ form.title }}"
+              required
+              {% if errors.title %}aria-invalid="true" aria-describedby="title-error"{% endif %}
+            >
+            {% if errors.title %}
+              <p class="error" id="title-error">{{ errors.title }}</p>
+            {% endif %}
+          </div>
+
+          <div class="field">
+            <label for="url">URL <span aria-hidden="true">(optional)</span></label>
+            <input
+              id="url"
+              name="url"
+              type="text"
+              inputmode="url"
+              value="{{ form.url }}"
+              {% if errors.url %}aria-invalid="true" aria-describedby="url-error"{% endif %}
+            >
+            {% if errors.url %}
+              <p class="error" id="url-error">{{ errors.url }}</p>
+            {% endif %}
+          </div>
+
+          <button type="submit">Add to list</button>
+        </form>
+      </section>
+
+      <section class="list-section" aria-labelledby="list-heading">
+        <div class="section-heading">
+          <h2 id="list-heading">Your items</h2>
+          {% if items %}
+            <span class="count">{{ items|length }} saved</span>
+          {% endif %}
+        </div>
+
+        {% if items %}
+          <ul class="reading-list">
+            {% for item in items %}
+              <li class="reading-item{% if item.is_read %} is-read{% endif %}">
+                <div class="item-copy">
+                  <h3>{{ item.title }}</h3>
+                  {% if item.url %}
+                    <a class="item-url" href="{{ item.url }}">{{ item.url }}</a>
+                  {% endif %}
+                </div>
+                <span class="status{% if item.is_read %} status-read{% else %} status-unread{% endif %}">
+                  {% if item.is_read %}Read{% else %}Unread{% endif %}
+                </span>
+                {% if not item.is_read %}
+                  <form class="read-form" action="{{ url_for('mark_read', item_id=item.id) }}" method="post">
+                    <button class="mark-read" type="submit">Mark as read</button>
+                  </form>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="empty-state">
+            <h3>Your reading list is empty</h3>
+            <p>Add a title above to save your first item.</p>
+          </div>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>

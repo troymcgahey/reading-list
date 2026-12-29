@@ -22,8 +22,8 @@ database prerequisites first; then deliver and verify each story.
 
 **Purpose**: Establish minimal dependencies and keep local artifacts out of Git.
 
-- [ ] T001 Add Flask 3.1.x as the sole runtime dependency in `requirements.txt`.
-- [ ] T002 [P] Ignore `.venv/`, `__pycache__/`, `*.py[cod]`, and `instance/` in `.gitignore`.
+- [x] T001 Add Flask 3.1.x as the sole runtime dependency in `requirements.txt`.
+- [x] T002 [P] Ignore `.venv/`, `__pycache__/`, `*.py[cod]`, and `instance/` in `.gitignore`.
 
 ## Phase 2: Foundational
 
@@ -32,9 +32,9 @@ required by both user stories.
 
 **⚠️ CRITICAL**: Complete this phase before user-story implementation.
 
-- [ ] T003 Create the `reading_items` table schema with generated ID, required title, optional URL, unread default, and creation timestamp in `schema.sql`.
-- [ ] T004 Implement configurable SQLite connection, request/app-context cleanup, and idempotent database initialization in `db.py`.
-- [ ] T005 Create the Flask application factory, configure the default `instance/reading-list.sqlite3` path, create its parent directory, and initialize the database in `app.py`.
+- [x] T003 Create the `reading_items` table schema with generated ID, required title, optional URL, unread default, and creation timestamp in `schema.sql`.
+- [x] T004 Implement configurable SQLite connection, request/app-context cleanup, and idempotent database initialization in `db.py`.
+- [x] T005 Create the Flask application factory, configure the default `instance/reading-list.sqlite3` path, create its parent directory, and initialize the database in `app.py`.
 
 **Checkpoint**: App factory starts with a fresh database and can be configured
 to use an isolated temporary database in tests.
@@ -50,14 +50,14 @@ trimming, and invalid-form feedback without data loss or insertion.
 
 ### Tests for User Story 1
 
-- [ ] T006 [US1] Add Flask test-client cases for the empty state; valid submissions with omitted, blank, and whitespace-only URLs and valid HTTP/HTTPS URLs; clickable URL links; newest-first order; duplicate items; title trimming; and URL validation rejecting unsupported schemes, missing hostnames, malformed URLs, and whitespace around or within non-blank URLs, while preserving invalid form values and adding no item in `tests/test_app.py`.
+- [x] T006 [US1] Add Flask test-client cases for the empty state; valid submissions with omitted, blank, and whitespace-only URLs and valid HTTP/HTTPS URLs; clickable URL links; newest-first order; duplicate items; title trimming; and URL validation rejecting unsupported schemes, missing hostnames, malformed URLs, and whitespace around or within non-blank URLs, while preserving invalid form values and adding no item in `tests/test_app.py`.
 
 ### Implementation for User Story 1
 
-- [ ] T007 [US1] Implement `GET /` and `POST /items` with ordered reads, title and HTTP/HTTPS URL validation, bound SQL parameters, no insert on invalid input, and redirect after valid insertion in `app.py`.
-- [ ] T008 [P] [US1] Create the server-rendered add-item form, list, empty state, validation errors, retained form values, text-based read/unread status, and clickable saved URL links that open in the current tab in `templates/index.html`.
-- [ ] T009 [P] [US1] Add plain CSS for readable layout, validation feedback, and distinct read/unread presentation in `static/style.css`.
-- [ ] T010 [US1] Run `python -m unittest discover -s tests -v` and resolve failures for the User Story 1 cases in `tests/test_app.py`, `app.py`, and `templates/index.html`.
+- [x] T007 [US1] Implement `GET /` and `POST /items` with ordered reads, title and HTTP/HTTPS URL validation, bound SQL parameters, no insert on invalid input, and redirect after valid insertion in `app.py`.
+- [x] T008 [P] [US1] Create the server-rendered add-item form, list, empty state, validation errors, retained form values, text-based read/unread status, and clickable saved URL links that open in the current tab in `templates/index.html`.
+- [x] T009 [P] [US1] Add plain CSS for readable layout, validation feedback, and distinct read/unread presentation in `static/style.css`.
+- [x] T010 [US1] Run `python -m unittest discover -s tests -v` and resolve failures for the User Story 1 cases in `tests/test_app.py`, `app.py`, and `templates/index.html`.
 
 **Checkpoint**: A user can save and see entries; invalid submissions preserve
 their values and do not create entries.
@@ -72,13 +72,13 @@ database to confirm the status persists and cannot be reversed.
 
 ### Tests for User Story 2
 
-- [ ] T011 [US2] Add test-client cases for marking one item read, unchanged status on other items, repeated mark-read, unknown item handling, and persistence after app recreation in `tests/test_app.py`.
+- [x] T011 [US2] Add test-client cases for marking one item read, unchanged status on other items, repeated mark-read, unknown item handling, and persistence after app recreation in `tests/test_app.py`.
 
 ### Implementation for User Story 2
 
-- [ ] T012 [US2] Implement `POST /items/<item_id>/read` to perform only the unread-to-read transition, handle repeated requests idempotently, return not found for unknown IDs, and redirect to `/` in `app.py`.
-- [ ] T013 [US2] Add a mark-read form for unread items and render read items without a reverse action in `templates/index.html`.
-- [ ] T014 [US2] Run `python -m unittest discover -s tests -v` and resolve failures for the User Story 2 cases in `tests/test_app.py`, `app.py`, and `templates/index.html`.
+- [x] T012 [US2] Implement `POST /items/<item_id>/read` to perform only the unread-to-read transition, handle repeated requests idempotently, return not found for unknown IDs, and redirect to `/` in `app.py`.
+- [x] T013 [US2] Add a mark-read form for unread items and render read items without a reverse action in `templates/index.html`.
+- [x] T014 [US2] Run `python -m unittest discover -s tests -v` and resolve failures for the User Story 2 cases in `tests/test_app.py`, `app.py`, and `templates/index.html`.
 
 **Checkpoint**: Read status is visible, one-way, isolated per item, and durable.
 
@@ -86,8 +86,8 @@ database to confirm the status persists and cannot be reversed.
 
 **Purpose**: Make local setup straightforward and verify the full experience.
 
-- [ ] T015 Document virtual-environment setup, Flask installation, local run, database location/persistence, and test commands in `README.md` consistent with `specs/001-reading-list-app/quickstart.md`.
-- [ ] T016 Verify the quickstart on the supported Python baseline: create a clean virtual environment, install from `requirements.txt`, run the app locally, exercise add/invalid/read flows, restart and verify persistence, and run the complete unittest suite; record any setup corrections in `README.md`.
+- [x] T015 Document virtual-environment setup, Flask installation, local run, database location/persistence, and test commands in `README.md` consistent with `specs/001-reading-list-app/quickstart.md`.
+- [x] T016 Verify the quickstart on the supported Python baseline: create a clean virtual environment, install from `requirements.txt`, run the app locally, exercise add/invalid/read flows, restart and verify persistence, and run the complete unittest suite; record any setup corrections in `README.md`.
 
 ## Dependencies & Execution Order
 
