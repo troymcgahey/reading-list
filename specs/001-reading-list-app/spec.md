@@ -49,6 +49,8 @@ helpful message appears without clearing the entered values.
    item, **Then** the saved and displayed title has that whitespace removed.
 8. **Given** an item with the same title and URL already exists, **When** I
    save it again, **Then** the app stores and displays it as a separate item.
+9. **Given** an item has a saved URL, **When** I view the list, **Then** the
+   displayed URL is a clickable link that opens in the current tab when followed.
 
 ### User Story 2 - Track Read Status (Priority: P2)
 
@@ -79,6 +81,8 @@ the application.
   surrounding whitespace is removed from a non-blank title before saving.
 - A URL omitted or left blank is treated as optional and does not prevent
   saving a valid title.
+- A URL containing only whitespace is treated as blank. Whitespace around or
+  within a non-blank URL is rejected.
 - A non-empty URL that does not meet the accepted URL rules is rejected with a
   helpful message; the submitted title and URL remain available for correction.
 - When validation fails, no new item is added.
@@ -98,8 +102,10 @@ the application.
   message that identifies the problem and MUST retain the values the user
   entered so they can be corrected.
 - **FR-004**: If a URL is provided, the app MUST accept only an absolute URL
-  using the HTTP or HTTPS scheme and reject other or malformed values with a
-  helpful validation message.
+  using the HTTP or HTTPS scheme, with a hostname and no whitespace, and
+  reject other or malformed values with a helpful validation message. A URL
+  consisting only of whitespace is treated as blank and accepted as absent;
+  whitespace around or within a non-blank URL is rejected rather than trimmed.
 - **FR-005**: The app MUST display saved items from newest to oldest.
 - **FR-006**: When no items have been saved, the app MUST show an empty state
   that explains the list is empty and indicates how to add an item.
@@ -114,6 +120,8 @@ the application.
   editing, tags, search, or deployment functionality.
 - **FR-012**: The app MUST allow items with duplicate titles and URLs and treat
   each successful submission as a separate item.
+- **FR-013**: When an item has a URL, the app MUST display it as a clickable
+  link that opens in the current tab.
 
 ### Key Entities *(include if data is involved)*
 
@@ -142,6 +150,9 @@ the application.
 - A title is trimmed of surrounding whitespace and rejected if blank after
   trimming. A missing or blank URL is equivalent to no URL.
 - A provided URL must be an absolute HTTP or HTTPS URL.
+- A whitespace-only URL is treated as absent. A non-blank URL must not contain
+  whitespace; surrounding whitespace is rejected rather than removed.
+- A saved URL is displayed as a link and follows normal current-tab navigation.
 - Read status can only change from unread to read.
 - "Newest first" means items are ordered by when they were added.
 - The list provides a distinct visible indication for both read and unread

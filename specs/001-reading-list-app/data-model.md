@@ -8,7 +8,7 @@ Represents one entry saved by the local user.
 |-------|-------|-------|
 | `id` | Integer identifier | Required; unique per row; generated when saved. |
 | `title` | Text | Required; surrounding whitespace is removed before save; must not be blank afterward. Duplicate titles are allowed. |
-| `url` | Optional text | Missing or blank input is stored as no URL. A provided value must be an absolute HTTP/HTTPS URL with a hostname. |
+| `url` | Optional text | Missing or whitespace-only input is stored as no URL. A non-blank value must contain no whitespace and be an absolute HTTP/HTTPS URL with a hostname; whitespace around or within it is rejected, not trimmed. |
 | `is_read` | Boolean state | Required; defaults to unread. Can transition from unread to read only. |
 | `created_at` | Timestamp | Required; assigned when the item is saved; used for newest-first ordering. |
 

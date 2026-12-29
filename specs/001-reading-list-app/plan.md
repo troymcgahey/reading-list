@@ -86,6 +86,7 @@ db.py
 schema.sql
 requirements.txt
 .gitignore
+README.md
 templates/
 └── index.html
 static/
@@ -108,7 +109,8 @@ JavaScript is needed for this scope.
 
 - `GET /` renders the list ordered by creation time descending, with item ID
   descending as a stable tie-breaker. It renders a helpful empty state when
-  there are no rows.
+  there are no rows. When an item has a URL, render it as a clickable link
+  that opens in the current tab.
 - `POST /items` accepts `title` and optional `url`. It trims title whitespace,
   rejects an empty result, and validates any non-blank URL. Invalid data
   re-renders the page with field-specific errors and the original submitted
@@ -127,8 +129,9 @@ JavaScript is needed for this scope.
   trailing title whitespace for a valid submission; reject whitespace-only
   titles.
 - For a non-blank URL, require an absolute URL with an HTTP or HTTPS scheme and
-  a hostname. Reject malformed values and whitespace; do not make a network
-  request to test whether a URL is reachable.
+  a hostname. Treat whitespace-only input as absent; reject malformed values
+  and whitespace around or within a non-blank URL. Do not trim a URL or make a
+  network request to test whether it is reachable.
 - Keep original form values in the error response. Do not write an item for a
   failed submission.
 - Store data in `instance/reading-list.sqlite3`. Create the parent directory
@@ -146,6 +149,7 @@ temporary database file. Cover at least:
 
 - Empty list and its add-item guidance.
 - Add with and without a URL; newest-first ordering.
+- Saved URLs render as clickable links that open in the current tab.
 - Title trimming and rejection of empty/whitespace-only titles.
 - Valid HTTP/HTTPS URLs and rejection of unsupported or malformed URLs.
 - Validation feedback, preservation of submitted values, and no insert on
@@ -161,15 +165,6 @@ temporary database file. Cover at least:
 The planned quickstart is [quickstart.md](./quickstart.md). It creates a
 virtual environment, installs the single runtime dependency, starts Flask on
 the loopback interface, and runs tests with `python -m unittest`.
-
-## Decisions for User Review
-
-These are not blockers to the plan, but the spec does not decide them:
-
-| Decision | Recommended default | Why review may matter |
-|----------|---------------------|-----------------------|
-| How a saved URL is presented | Render it as a clickable link that opens in the current tab | The spec requires showing the URL but does not state whether it is a link. |
-| Minimum supported Python version | Python 3.11+; the current workspace has Python 3.14.2 | A different support floor changes which local Python installations can run the app. |
 
 The test-runner choice is `unittest` to avoid adding a development dependency.
 Flask's documentation commonly demonstrates `pytest`; changing to it is easy

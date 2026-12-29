@@ -46,7 +46,8 @@ the clarified feature scope.
 - **Decision**: Strip surrounding title whitespace, reject a title that is
   blank afterward, and validate a non-blank URL using Python's `urllib.parse`
   with explicit HTTP/HTTPS scheme and hostname checks. Reject malformed
-  parsing and whitespace; do not test remote reachability.
+  parsing and whitespace around or within a non-blank URL. Treat a
+  whitespace-only URL as absent. Do not trim URLs or test remote reachability.
 - **Rationale**: `urlsplit` is in the standard library and provides URL
   components, but parsing alone is not a complete validity policy. Explicit
   checks enforce the clarified contract without an extra URL library or
@@ -80,5 +81,5 @@ the clarified feature scope.
 ## Environment Baseline
 
 The planning workspace reports Python 3.14.2. The plan recommends declaring a
-Python 3.11+ baseline for implementation and local setup; confirm or adjust
-that support floor before implementation if older Python versions matter.
+Python 3.11+ baseline for implementation and local setup. This is the selected
+support floor for the project.
